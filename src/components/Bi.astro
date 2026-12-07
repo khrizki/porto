@@ -1,0 +1,17 @@
+---
+/**
+ * Merender teks dwibahasa.
+ * Kedua bahasa dirender bersamaan; CSS (global.css) menyembunyikan
+ * bahasa yang tidak aktif berdasarkan atribut data-lang pada <html>.
+ */
+import type { Bi } from '../data/portfolio';
+
+interface Props {
+  text: Bi;
+  class?: string;
+}
+
+const { text, class: className } = Astro.props;
+---
+<span data-locale="id" class={className}>{text.id}</span>
+<span data-locale="en" class={className}>{text.en}</span>

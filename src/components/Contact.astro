@@ -1,0 +1,83 @@
+---
+import Bi from './Bi.astro';
+import Icon from './Icon.astro';
+import Section from './Section.astro';
+import { profile, socials, ui } from '../data/portfolio';
+---
+
+<Section
+  id="contact"
+  index={ui.contactSection.index}
+  title={ui.contactSection.title}
+  lead={ui.contactSection.lead}
+>
+  <div class="contact-card reveal">
+    <span class="contact-icon"><Icon name="mail" size={26} /></span>
+    <p class="contact-text"><Bi text={ui.contactText} /></p>
+    <a class="btn btn-primary btn-lg" href={`mailto:${profile.email}`}>
+      {profile.email}
+      <Icon name="send" size={17} />
+    </a>
+    <p class="contact-alt"><Bi text={ui.or} /></p>
+    <ul class="social-links center" aria-label={ui.socialsAria.id}>
+      {
+        socials.map((s) => (
+          <li>
+            <a
+              href={s.url}
+              class="icon-btn"
+              aria-label={s.name}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <Icon name={s.icon} size={18} />
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+</Section>
+
+<style>
+  .contact-card {
+    max-width: 640px;
+    margin-inline: auto;
+    padding: 3rem 1.75rem;
+    text-align: center;
+    background:
+      radial-gradient(120% 130% at 50% 0%, rgba(139, 92, 246, 0.16), transparent 55%),
+      var(--surface);
+    border: 1px solid var(--border-strong);
+    border-radius: 26px;
+  }
+  .contact-icon {
+    display: grid;
+    place-items: center;
+    width: 64px;
+    height: 64px;
+    margin: 0 auto 1.4rem;
+    border-radius: 18px;
+    background: var(--gradient);
+    color: #081018;
+    box-shadow: 0 12px 34px -10px rgba(139, 92, 246, 0.6);
+  }
+  .contact-text {
+    color: var(--text-muted);
+    max-width: 34rem;
+    margin: 0 auto;
+  }
+  .contact-card .btn {
+    margin-top: 1.8rem;
+  }
+  .contact-alt {
+    margin-top: 1.8rem;
+    font-size: 0.78rem;
+    color: var(--text-faint);
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+  }
+  .contact-card .social-links {
+    margin-top: 1rem;
+  }
+</style>

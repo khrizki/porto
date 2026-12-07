@@ -1,0 +1,279 @@
+---
+import Bi from './Bi.astro';
+import Icon from './Icon.astro';
+import { profile, ui } from '../data/portfolio';
+---
+
+<header id="site-header" class="site-header">
+  <div class="container header-inner">
+    <a href="#top" class="logo" aria-label={profile.name}>
+      <span class="logo-mark" aria-hidden="true">{profile.initials}</span>
+      <span class="logo-name">{profile.name}</span>
+    </a>
+
+    <nav class="site-nav" aria-label="Utama">
+      {
+        ui.nav.map((item) => (
+          <a href={item.href} class="nav-link">
+            <Bi text={item.label} />
+          </a>
+        ))
+      }
+    </nav>
+
+    <div class="header-actions">
+      <button
+        id="lang-toggle"
+        class="lang-btn"
+        type="button"
+        data-aria-id={ui.switchLang.id}
+        data-aria-en={ui.switchLang.en}
+      >
+        <Icon name="globe" size={15} />
+        <span class="lang-btn-label">EN</span>
+      </button>
+      <button
+        id="nav-burger"
+        class="burger"
+        type="button"
+        aria-expanded="false"
+        aria-controls="mobile-nav"
+        aria-label="Menu"
+      >
+        <Icon name="menu" size={20} class="icon-menu" />
+        <Icon name="close" size={20} class="icon-close" />
+      </button>
+    </div>
+  </div>
+
+  <nav id="mobile-nav" class="mobile-nav" aria-label="Utama">
+    {
+      ui.nav.map((item) => (
+        <a href={item.href} class="nav-link">
+          <Bi text={item.label} />
+        </a>
+      ))
+    }
+  </nav>
+</header>
+
+<style>
+  .site-header {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 50;
+    border-bottom: 1px solid transparent;
+    transition:
+      background 0.3s ease,
+      border-color 0.3s ease;
+  }
+  .site-header.scrolled {
+    background: rgba(5, 7, 13, 0.72);
+    -webkit-backdrop-filter: blur(14px);
+    backdrop-filter: blur(14px);
+    border-bottom-color: var(--border);
+  }
+
+  .header-inner {
+    height: var(--header-h);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+  }
+
+  .site-nav {
+    display: none;
+  }
+
+  .header-actions {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+  }
+
+  .lang-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    padding: 0.42rem 0.85rem;
+    border-radius: 999px;
+    border: 1px solid var(--border-strong);
+    color: var(--text-muted);
+    font-size: 0.78rem;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    transition:
+      color 0.2s,
+      border-color 0.2s,
+      background 0.2s;
+  }
+  .lang-btn:hover {
+    color: #fff;
+    border-color: rgba(34, 211, 238, 0.55);
+    background: rgba(34, 211, 238, 0.08);
+  }
+
+  .burger {
+    display: grid;
+    place-items: center;
+    width: 40px;
+    height: 40px;
+    border-radius: 10px;
+    border: 1px solid var(--border-strong);
+    color: var(--text);
+  }
+  .burger .icon-close {
+    display: none;
+  }
+  .burger[aria-expanded='true'] .icon-menu {
+    display: none;
+  }
+  .burger[aria-expanded='true'] .icon-close {
+    display: block;
+  }
+
+  .nav-link {
+    display: inline-flex;
+    align-items: center;
+    padding: 0.5rem 0.9rem;
+    border-radius: 999px;
+    font-size: 0.9rem;
+    font-weight: 500;
+    color: var(--text-muted);
+    transition:
+      color 0.2s,
+      background 0.2s;
+  }
+  .nav-link:hover,
+  .nav-link.active {
+    color: var(--text);
+    background: var(--surface-2);
+  }
+
+  .mobile-nav {
+    position: fixed;
+    top: var(--header-h);
+    left: 0;
+    right: 0;
+    z-index: 49;
+    display: none;
+    flex-direction: column;
+    padding: 1rem 1.5rem 1.4rem;
+    background: rgba(5, 7, 13, 0.92);
+    -webkit-backdrop-filter: blur(16px);
+    backdrop-filter: blur(16px);
+    border-bottom: 1px solid var(--border);
+  }
+  .mobile-nav.open {
+    display: flex;
+    animation: nav-drop 0.28s ease;
+  }
+  .mobile-nav .nav-link {
+    padding: 0.85rem 1rem;
+    border-radius: 12px;
+    font-size: 1rem;
+  }
+
+  @keyframes nav-drop {
+    from {
+      opacity: 0;
+      transform: translateY(-10px);
+    }
+  }
+
+  @media (min-width: 861px) {
+    .site-nav {
+      display: flex;
+      gap: 0.15rem;
+    }
+    .burger {
+      display: none;
+    }
+    .mobile-nav {
+      display: none !important;
+    }
+  }
+
+  @media (max-width: 400px) {
+    .logo-name {
+      display: none;
+    }
+  }
+</style>
+
+<script>
+  // --- Header: efek blur saat scroll ---
+  const header = document.getElementById('site-header');
+  const onScroll = () => header?.classList.toggle('scrolled', window.scrollY > 24);
+  onScroll();
+  window.addEventListener('scroll', onScroll, { passive: true });
+
+  // --- Menu mobile ---
+  const burger = document.getElementById('nav-burger');
+  const panel = document.getElementById('mobile-nav');
+  burger?.addEventListener('click', () => {
+    const open = panel?.classList.toggle('open') ?? false;
+    burger.setAttribute('aria-expanded', String(open));
+  });
+  panel?.querySelectorAll('a').forEach((a) =>
+    a.addEventListener('click', () => {
+      panel.classList.remove('open');
+      burger?.setAttribute('aria-expanded', 'false');
+    })
+  );
+
+  // --- Scrollspy: tandai link bagian yang sedang terlihat ---
+  const links = Array.from(document.querySelectorAll<HTMLElement>('.site-header .nav-link[href^="#"]'));
+  const sections = new Map<HTMLElement, HTMLElement[]>();
+  links.forEach((link) => {
+    const target = document.querySelector<HTMLElement>(link.getAttribute('href') ?? '');
+    if (!target) return;
+    sections.set(target, [...(sections.get(target) ?? []), link]);
+  });
+  if ('IntersectionObserver' in window && sections.size > 0) {
+    const spy = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (!entry.isIntersecting) return;
+          links.forEach((l) => l.classList.remove('active'));
+          sections.get(entry.target as HTMLElement)?.forEach((l) => l.classList.add('active'));
+        });
+      },
+      { rootMargin: '-40% 0px -55% 0px' }
+    );
+    sections.forEach((_, el) => spy.observe(el));
+  }
+
+  // --- Toggle bahasa ID/EN ---
+  const langBtn = document.getElementById('lang-toggle');
+  const langAriaId = langBtn?.dataset.ariaId ?? '';
+  const langAriaEn = langBtn?.dataset.ariaEn ?? '';
+
+  const currentLang = () => (document.documentElement.dataset.lang === 'en' ? 'en' : 'id');
+
+  const refreshLangBtn = () => {
+    if (!langBtn) return;
+    const cur = currentLang();
+    const label = langBtn.querySelector('.lang-btn-label');
+    if (label) label.textContent = cur === 'en' ? 'ID' : 'EN';
+    const aria = cur === 'en' ? langAriaEn : langAriaId;
+    langBtn.setAttribute('aria-label', aria);
+    langBtn.setAttribute('title', aria);
+  };
+
+  langBtn?.addEventListener('click', () => {
+    const next = currentLang() === 'en' ? 'id' : 'en';
+    document.documentElement.dataset.lang = next;
+    document.documentElement.lang = next;
+    try {
+      localStorage.setItem('lang', next);
+    } catch {
+      /* abaikan */
+    }
+    refreshLangBtn();
+  });
+  refreshLangBtn();
+</script>

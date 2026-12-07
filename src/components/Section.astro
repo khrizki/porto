@@ -1,0 +1,50 @@
+---
+import Bi from './Bi.astro';
+import type { Bi as BiText } from '../data/portfolio';
+
+interface Props {
+  id: string;
+  index: string;
+  title: BiText;
+  lead?: BiText;
+}
+
+const { id, index, title, lead } = Astro.props;
+---
+
+<section id={id} class="section">
+  <div class="container">
+    <header class="section-head reveal">
+      <h2 class="section-title">
+        <span class="section-index">{index}.</span>
+        <Bi text={title} />
+      </h2>
+      {lead && <p class="section-lead"><Bi text={lead} /></p>}
+    </header>
+    <slot />
+  </div>
+</section>
+
+<style>
+  .section-head {
+    margin-bottom: 2.75rem;
+  }
+  .section-title {
+    display: flex;
+    align-items: baseline;
+    gap: 0.65rem;
+    flex-wrap: wrap;
+    font-size: clamp(1.7rem, 4vw, 2.3rem);
+    font-weight: 700;
+  }
+  .section-index {
+    font-weight: 600;
+    font-size: 0.85em;
+    color: var(--accent-2);
+  }
+  .section-lead {
+    margin-top: 0.7rem;
+    max-width: 42rem;
+    color: var(--text-muted);
+  }
+</style>

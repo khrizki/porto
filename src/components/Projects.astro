@@ -1,0 +1,204 @@
+---
+import Bi from './Bi.astro';
+import Icon from './Icon.astro';
+import Section from './Section.astro';
+import { projects, ui } from '../data/portfolio';
+
+const isExternal = (url: string) => !url.startsWith('#');
+---
+
+<Section
+  id="projects"
+  index={ui.projectsSection.index}
+  title={ui.projectsSection.title}
+  lead={ui.projectsSection.lead}
+>
+  <div class="projects-grid">
+    {
+      projects.map((p, i) => (
+        <div
+          class:list={['grid-item', 'reveal', { featured: p.featured }]}
+          style={`--d: ${(i % 3) * 0.09}s; --p1: ${p.colors[0]}; --p2: ${p.colors[1]}`}
+        >
+          <article class:list={['project-card', 'card', { featured: p.featured }]}>
+            <div class="proj-cover" aria-hidden="true">
+              <span class="proj-initials">{p.title.slice(0, 2).toUpperCase()}</span>
+            </div>
+            <div class="proj-body">
+              <div class="proj-top">
+                <h3 class="proj-title">{p.title}</h3>
+                <span class="proj-year">{p.year}</span>
+              </div>
+              <p class="proj-desc">
+                <Bi text={p.description} />
+              </p>
+              <ul class="proj-tags">
+                {p.tags.map((t) => (
+                  <li class="tag">{t}</li>
+                ))}
+              </ul>
+              <div class="proj-links">
+                <a
+                  href={p.demo}
+                  class="proj-link"
+                  target={isExternal(p.demo) ? '_blank' : undefined}
+                  rel={isExternal(p.demo) ? 'noopener noreferrer' : undefined}
+                >
+                  <Icon name="external" size={15} />
+                  <Bi text={ui.viewDemo} />
+                </a>
+                <a
+                  href={p.repo}
+                  class="proj-link"
+                  target={isExternal(p.repo) ? '_blank' : undefined}
+                  rel={isExternal(p.repo) ? 'noopener noreferrer' : undefined}
+                >
+                  <Icon name="github" size={15} />
+                  <Bi text={ui.viewSource} />
+                </a>
+              </div>
+            </div>
+          </article>
+        </div>
+      ))
+    }
+  </div>
+</Section>
+
+<style>
+  .projects-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+    gap: 1.4rem;
+  }
+
+  .grid-item {
+    display: flex;
+  }
+
+  .project-card {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+  }
+
+  /* --- Sampul proyek --- */
+  .proj-cover {
+    position: relative;
+    aspect-ratio: 16 / 9;
+    display: grid;
+    place-items: center;
+    background: linear-gradient(135deg, var(--p1), var(--p2));
+    overflow: hidden;
+  }
+  .proj-cover::before {
+    content: '';
+    position: absolute;
+    width: 200px;
+    height: 200px;
+    border-radius: 50%;
+    border: 1.5px solid rgba(255, 255, 255, 0.3);
+    top: -70px;
+    right: -55px;
+  }
+  .proj-cover::after {
+    content: '';
+    position: absolute;
+    width: 110px;
+    height: 110px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.12);
+    bottom: -40px;
+    left: -30px;
+  }
+  .proj-initials {
+    font-family: var(--font-display);
+    font-size: 2.6rem;
+    font-weight: 700;
+    color: rgba(255, 255, 255, 0.95);
+    text-shadow: 0 8px 24px rgba(0, 0, 0, 0.25);
+  }
+
+  /* --- Isi kartu --- */
+  .proj-body {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    padding: 1.35rem 1.4rem 1.5rem;
+  }
+  .proj-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+  }
+  .proj-title {
+    font-size: 1.18rem;
+    font-weight: 600;
+  }
+  .proj-year {
+    flex: none;
+    font-size: 0.75rem;
+    font-weight: 600;
+    color: var(--text-faint);
+    padding: 0.22rem 0.65rem;
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    font-variant-numeric: tabular-nums;
+  }
+  .proj-desc {
+    margin-top: 0.65rem;
+    color: var(--text-muted);
+    font-size: 0.92rem;
+  }
+  .proj-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+    margin-top: 1rem;
+  }
+  .proj-links {
+    display: flex;
+    gap: 1.1rem;
+    margin-top: auto;
+    padding-top: 1.2rem;
+  }
+  .proj-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: var(--text-muted);
+    transition: color 0.2s;
+  }
+  .proj-link:hover {
+    color: var(--accent-2);
+  }
+
+  /* --- Kartu unggulan (featured) --- */
+  @media (min-width: 900px) {
+    .grid-item.featured {
+      grid-column: 1 / -1;
+    }
+    .project-card.featured {
+      display: grid;
+      grid-template-columns: 1.05fr 1fr;
+    }
+    .featured .proj-cover {
+      aspect-ratio: auto;
+      height: 100%;
+      min-height: 280px;
+    }
+    .featured .proj-body {
+      padding: 2rem 2.2rem;
+    }
+    .featured .proj-title {
+      font-size: 1.45rem;
+    }
+    .featured .proj-desc {
+      font-size: 0.98rem;
+    }
+  }
+</style>

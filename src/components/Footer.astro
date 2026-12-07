@@ -1,0 +1,133 @@
+---
+import Bi from './Bi.astro';
+import Icon from './Icon.astro';
+import { profile, socials, ui } from '../data/portfolio';
+
+const year = new Date().getFullYear();
+---
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-top">
+      <a href="#top" class="logo" aria-label={profile.name}>
+        <span class="logo-mark" aria-hidden="true">{profile.initials}</span>
+        <span class="logo-name">{profile.name}</span>
+      </a>
+
+      <nav class="footer-nav" aria-label="Footer">
+        {
+          ui.nav.map((item) => (
+            <a href={item.href}>
+              <Bi text={item.label} />
+            </a>
+          ))
+        }
+      </nav>
+
+      <ul class="social-links" aria-label={ui.socialsAria.id}>
+        {
+          socials.map((s) => (
+            <li>
+              <a
+                href={s.url}
+                class="icon-btn"
+                aria-label={s.name}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                <Icon name={s.icon} size={18} />
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+
+    <div class="footer-bottom">
+      <p class="footer-copy">
+        © {year} {profile.name}. <Bi text={ui.rights} />
+      </p>
+      <p class="footer-note">
+        <span>
+          <Bi text={ui.madeWith} />
+          <a href="https://astro.build" target="_blank" rel="noopener noreferrer">Astro</a>
+        </span>
+        <span class="dot" aria-hidden="true">•</span>
+        <span><Bi text={ui.footerNote} /></span>
+      </p>
+      <a href="#top" class="back-top">
+        <Icon name="arrow-up" size={16} />
+        <Bi text={ui.backToTop} />
+      </a>
+    </div>
+  </div>
+</footer>
+
+<style>
+  .site-footer {
+    border-top: 1px solid var(--border);
+    background: rgba(255, 255, 255, 0.015);
+    padding: 2.6rem 0 2.1rem;
+    margin-top: 2rem;
+  }
+
+  .footer-top {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1.5rem;
+    padding-bottom: 1.6rem;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .footer-nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.2rem;
+  }
+  .footer-nav a {
+    padding: 0.4rem 0.8rem;
+    font-size: 0.88rem;
+    color: var(--text-muted);
+    border-radius: 8px;
+    transition: color 0.2s;
+  }
+  .footer-nav a:hover {
+    color: var(--text);
+  }
+
+  .footer-bottom {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding-top: 1.5rem;
+    font-size: 0.84rem;
+    color: var(--text-faint);
+  }
+  .footer-note {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    flex-wrap: wrap;
+  }
+  .footer-note a {
+    color: var(--accent-2);
+  }
+  .footer-note .dot {
+    opacity: 0.5;
+  }
+  .back-top {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    font-weight: 600;
+    color: var(--text-muted);
+    transition: color 0.2s;
+  }
+  .back-top:hover {
+    color: var(--text);
+  }
+</style>
